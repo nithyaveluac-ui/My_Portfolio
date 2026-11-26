@@ -1,0 +1,68 @@
+:root {
+  color-scheme: dark;
+  --bg: #0B080D;
+  --bg-2: #241520;
+  --panel: rgba(229, 189, 223, 0.08);
+  --panel-strong: rgba(229, 189, 223, 0.14);
+  --text: #FFFFFF;
+  --muted: #D6C4D3;
+  --accent: #E5BDDF;
+  --accent-2: #D889CC;
+  --accent-dark: #A85B96;
+  --border: rgba(229, 189, 223, 0.12);
+  --shadow: 0 20px 60px rgba(168, 91, 150, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top left, rgba(229, 189, 223, 0.16), transparent 24%), linear-gradient(135deg, var(--bg), var(--bg-2));
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(216, 137, 204, 0.18), transparent 24%), radial-gradient(circle at 80% 10%, rgba(229, 189, 223, 0.12), transparent 20%);
+  pointer-events: none;
+  z-index: -2;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button, a {
+  cursor: pointer;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--accent);
+  color: #0B080D;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
